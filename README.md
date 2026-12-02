@@ -9,6 +9,8 @@ The addon adds two connectors to Statamic's form connections (Forms → your for
 - **Pardot**: Marketing Cloud Account Engagement form handlers.
 - **Salesforce Web-to-Lead**: creates a Lead in any Salesforce org.
 
+![How it works](https://raw.githubusercontent.com/concept7/statamic-salesforce-connector/main/art/how-it-works.png)
+
 ## Requirements
 
 - PHP 8.4+
