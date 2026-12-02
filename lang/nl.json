@@ -1,1 +1,21 @@
-{}
+{
+    "Add connection": "Koppeling toevoegen",
+    "Add field": "Veld toevoegen",
+    "Always send": "Altijd versturen",
+    "Are you sure you want to delete this connection?": "Weet je zeker dat je deze koppeling wilt verwijderen?",
+    "Create a Lead in Salesforce for each submission.": "Maak voor elke inzending een Lead aan in Salesforce.",
+    "Debug e-mail": "Debug-e-mail",
+    "Delete connection": "Koppeling verwijderen",
+    "Fields": "Velden",
+    "Form handler URL": "Form handler-URL",
+    "Found in Pardot under Marketing › Forms › Form Handlers. Leave the handler's success and error locations empty, so a rejected submission can be detected.": "Te vinden in Pardot onder Marketing › Forms › Form Handlers. Laat de success- en error-location van de handler leeg, zodat een afgewezen inzending herkend wordt.",
+    "Found in Salesforce under Setup › Company Information › Salesforce.com Organization ID.": "Te vinden in Salesforce onder Setup › Company Information › Salesforce.com Organization ID.",
+    "New connection": "Nieuwe koppeling",
+    "Organization ID (oid)": "Organization ID (oid)",
+    "Salesforce field": "Salesforce-veld",
+    "Send each submission to a Pardot form handler.": "Stuur elke inzending naar een Pardot form handler.",
+    "Send if…": "Versturen als…",
+    "The Salesforce field name and the value to send. Type @ to insert a form field. Empty values are not sent.": "De naam van het Salesforce-veld en de waarde die je verstuurt. Typ @ om een formulierveld in te voegen. Lege waarden worden niet verstuurd.",
+    "Value": "Waarde",
+    "When filled, Salesforce mails the result of every submission to this address. Leave empty in production.": "Als dit is ingevuld, mailt Salesforce het resultaat van elke inzending naar dit adres. Laat leeg op productie."
+}

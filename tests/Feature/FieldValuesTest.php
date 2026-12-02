@@ -45,3 +45,9 @@ it('resolves system mentions', function (): void {
         ['key' => 'Form', 'value' => '[[form.title]]'],
     ]))->toBe(['Form' => 'Lead']);
 });
+
+it('resolves a mention as the Control Panel saves it, with spaces', function (): void {
+    expect(FieldValues::resolve(leadSubmission(), [
+        ['key' => 'Waar wilt u afspreken?', 'value' => '[[ locatie ]]'],
+    ]))->toBe(['Waar wilt u afspreken?' => 'Showroom Steenwijk']);
+});
