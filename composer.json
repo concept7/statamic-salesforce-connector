@@ -1,0 +1,53 @@
+{
+    "name": "concept7/statamic-salesforce-connector",
+    "description": "Send Statamic form submissions to Salesforce: Pardot form handlers and Web-to-Lead, configured per form in the Control Panel.",
+    "type": "statamic-addon",
+    "license": "proprietary",
+    "keywords": [
+        "statamic",
+        "salesforce",
+        "pardot",
+        "web-to-lead",
+        "forms"
+    ],
+    "require": {
+        "php": "^8.4",
+        "saloonphp/laravel-plugin": "^4.3",
+        "statamic/cms": "^6.44"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "pestphp/pest": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Concept7\\StatamicSalesforceConnector\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests"
+        }
+    },
+    "extra": {
+        "statamic": {
+            "name": "Salesforce Connector",
+            "description": "Send form submissions to Pardot form handlers and Salesforce Web-to-Lead."
+        },
+        "laravel": {
+            "providers": [
+                "Concept7\\StatamicSalesforceConnector\\ServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "pixelfear/composer-dist-plugin": true
+        },
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
