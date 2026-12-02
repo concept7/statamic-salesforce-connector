@@ -42,7 +42,6 @@ defineProps({
                 <ConnectionSummary
                     v-show="collapsed"
                     :conditions="connection.conditions"
-                    :fallback="connection[summaryKey]"
                 />
             </template>
         </ConnectionList>
