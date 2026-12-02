@@ -1,53 +1,6 @@
 <?php
 
 use Concept7\StatamicSalesforceConnector\FieldValues;
-use Statamic\Contracts\Forms\Submission;
-use Statamic\Facades\Form;
-
-function leadSubmission(array $data = []): Submission
-{
-    $form = Form::make('lead')
-        ->title('Lead')
-        ->formFields([
-            'fields' => [
-                ['handle' => 'name', 'field' => ['type' => 'text']],
-                ['handle' => 'address', 'field' => ['type' => 'text']],
-                ['handle' => 'house_number', 'field' => ['type' => 'text']],
-                ['handle' => 'addition', 'field' => ['type' => 'text']],
-                [
-                    'handle' => 'locatie',
-                    'field' => [
-                        'type' => 'select',
-                        'options' => [
-                            ['key' => 'Showroom Steenwijk', 'value' => 'Steenwijk'],
-                        ],
-                    ],
-                ],
-                [
-                    'handle' => 'interests',
-                    'field' => [
-                        'type' => 'checkboxes',
-                        'options' => [
-                            ['key' => 'a', 'value' => 'Option A'],
-                            ['key' => 'b', 'value' => 'Option B'],
-                        ],
-                    ],
-                ],
-            ],
-        ]);
-
-    $form->save();
-
-    return $form->makeSubmission()->data([
-        'name' => 'Jansen',
-        'address' => 'Keizersgracht',
-        'house_number' => '10',
-        'addition' => null,
-        'locatie' => 'Showroom Steenwijk',
-        'interests' => ['a', 'b'],
-        ...$data,
-    ]);
-}
 
 it('resolves a mention to the stored value', function (): void {
     expect(FieldValues::resolve(leadSubmission(), [
