@@ -51,3 +51,20 @@ it('resolves a mention as the Control Panel saves it, with spaces', function ():
         ['key' => 'Waar wilt u afspreken?', 'value' => '[[ locatie ]]'],
     ]))->toBe(['Waar wilt u afspreken?' => 'Showroom Steenwijk']);
 });
+
+it('sends a toggle as 1 or 0, not as translated text', function (): void {
+    $submission = leadSubmission(['opt_in' => true, 'opt_out' => false]);
+
+    expect(FieldValues::resolve($submission, [
+        ['key' => 'Opt in', 'value' => '[[opt_in]]'],
+        ['key' => 'Opt out', 'value' => '[[opt_out]]'],
+    ]))->toBe(['Opt in' => '1', 'Opt out' => '0']);
+});
+
+it('does not break on a field holding a list of rows', function (): void {
+    $submission = leadSubmission(['rows' => [['size' => 'L'], ['size' => 'XL']]]);
+
+    expect(FieldValues::resolve($submission, [
+        ['key' => 'Achternaam', 'value' => '[[name]]'],
+    ]))->toBe(['Achternaam' => 'Jansen']);
+});

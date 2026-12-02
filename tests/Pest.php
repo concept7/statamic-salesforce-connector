@@ -27,6 +27,8 @@ function leadSubmission(array $data = []): Submission
                         ],
                     ],
                 ],
+                ['handle' => 'opt_in', 'field' => ['type' => 'toggle']],
+                ['handle' => 'opt_out', 'field' => ['type' => 'toggle']],
                 [
                     'handle' => 'interests',
                     'field' => [

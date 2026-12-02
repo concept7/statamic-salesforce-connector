@@ -44,6 +44,7 @@ Salesforce answers every Web-to-Lead post with a 200, also when it drops the lea
 - Type `@` in a value to insert a form field. A value can mix fields and text, for example `@Street @Number@Addition`.
 - Select, radio and checkbox fields send the **stored option key**, not the label people see. Salesforce picklists match on the key.
 - Several values (checkboxes) are joined with a semicolon: `a;b`. This is the Salesforce multi-select format.
+- A toggle sends `1` or `0`.
 - Values are trimmed. **Empty values are not sent**, so a blank field never overwrites data Salesforce already has.
 - **Conditions** send a connection only when the submission matches. Disable a connection with its toggle.
 
@@ -57,10 +58,10 @@ Each connection is sent by a queued job, with 3 tries and a backoff of 10, 60 an
 |---|---|
 | 2xx without Pardot error text | Delivered |
 | 200 with Pardot error text | Rejected: logged, not retried |
-| 3xx | Rejected: logged, not retried |
+| 3xx | Rejected: logged with the redirect target (without its query), not retried |
 | 5xx, 4xx or no connection | Retried; logged when the last try fails |
 
-A failed delivery is logged as an error with the form handle, the connector and the HTTP status. Field values are never logged: they contain personal data.
+A failed delivery is logged as an error with the form handle, the connector and the HTTP status. Field values and response bodies are never logged: they can contain personal data.
 
 ## Testing
 

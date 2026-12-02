@@ -2,6 +2,7 @@
 
 namespace Concept7\StatamicSalesforceConnector;
 
+use Illuminate\Support\Arr;
 use Statamic\Contracts\Forms\Submission;
 use Statamic\Forms\SubmissionMentions;
 
@@ -12,7 +13,7 @@ class FieldValues
      *
      * Mentions resolve against the stored submission data, so a select sends its option key
      * rather than its label, which is what CRM picklists match on. Several values are joined
-     * with a semicolon, the Salesforce multi-select format. Each value is trimmed, and empty
+     * with a semicolon, the Salesforce multi-select format, and a toggle sends 1 or 0. Each value is trimmed, and empty
      * values are left out, so a blank can never overwrite data Salesforce already holds.
      *
      * @param  list<array{key: string, value?: ?string}>  $fields
@@ -21,7 +22,11 @@ class FieldValues
     public static function resolve(Submission $submission, array $fields): array
     {
         $storedValues = collect($submission->data())
-            ->map(fn (string|int|float|bool|array|null $value): string|int|float|bool|null => is_array($value) ? implode(';', $value) : $value)
+            ->map(fn (string|int|float|bool|array|null $value): string|int|float|null => match (true) {
+                is_bool($value) => $value ? '1' : '0',
+                is_array($value) => implode(';', Arr::flatten($value)),
+                default => $value,
+            })
             ->all();
 
         $values = [];

@@ -71,14 +71,6 @@ it('logs a rejected Pardot post without values and does not retry', function ():
     assertLoggedWithoutValues(200);
 });
 
-it('treats a redirect as rejected', function (): void {
-    MockClient::global([PardotConnector::class => MockResponse::make('', 302, ['Location' => 'https://example.com/error'])]);
-
-    pardotJob()->handle();
-
-    assertLoggedWithoutValues(302);
-});
-
 it('throws on a server error so the queue retries', function (): void {
     MockClient::global([PardotConnector::class => MockResponse::make('', 503)]);
 
@@ -122,3 +114,34 @@ it('throws on a failed Web-to-Lead post', function (): void {
 
     webToLeadJob()->handle();
 })->throws(RequestException::class);
+
+it('logs where Pardot redirected to, without the query', function (): void {
+    MockClient::global([PardotConnector::class => MockResponse::make('', 301, ['Location' => 'https://info.example.com/l/1/2t8g?email=jan@example.com'])]);
+
+    pardotJob()->handle();
+
+    Log::shouldHaveReceived('error')
+        ->once()
+        ->withArgs(fn (string $message, array $context): bool => $message === 'Salesforce connector: Pardot redirected the submission'
+            && $context === [
+                'form' => 'lead',
+                'connector' => 'pardot',
+                'status' => 301,
+                'location' => 'https://info.example.com/l/1/2t8g',
+            ]);
+});
+
+it('keeps the response body out of the exception', function (): void {
+    MockClient::global([PardotConnector::class => MockResponse::make('Error for Jansen', 503)]);
+
+    try {
+        pardotJob()->handle();
+    } catch (RequestException $exception) {
+        expect($exception->getMessage())->not->toContain('Jansen')
+            ->and($exception->getMessage())->toContain('503');
+
+        return;
+    }
+
+    test()->fail('No exception was thrown.');
+});

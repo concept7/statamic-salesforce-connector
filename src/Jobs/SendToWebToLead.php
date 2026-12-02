@@ -34,13 +34,14 @@ class SendToWebToLead implements ShouldQueue
     {
         $submission = $this->submission->form()->submission($this->submission->id()) ?? $this->submission;
 
-        (new WebToLeadConnector)
+        $response = (new WebToLeadConnector)
             ->send(new CreateLead(
                 (string) data_get($this->config, 'organization_id'),
                 FieldValues::resolve($submission, data_get($this->config, 'fields', [])),
                 data_get($this->config, 'debug_email'),
-            ))
-            ->throw();
+            ));
+
+        $this->throwWhenFailed($response);
     }
 
     protected function connectorHandle(): string
