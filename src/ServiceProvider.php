@@ -2,11 +2,16 @@
 
 namespace Concept7\StatamicSalesforceConnector;
 
+use Concept7\StatamicSalesforceConnector\FormConnectors\PardotConnector;
+use Concept7\StatamicSalesforceConnector\FormConnectors\WebToLeadConnector;
 use Statamic\Providers\AddonServiceProvider;
 
 class ServiceProvider extends AddonServiceProvider
 {
-    protected $formConnectors = [];
+    protected $formConnectors = [
+        PardotConnector::class,
+        WebToLeadConnector::class,
+    ];
 
     protected $vite = [
         'input' => [
